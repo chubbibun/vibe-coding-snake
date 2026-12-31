@@ -46,7 +46,7 @@
     try {
       localStorage.setItem(HIGH_SCORE_KEY, String(value));
     } catch {
-      // Ignore storage errors in restricted environments.
+      // Ignore storage errors in restricted environments. Test one
     }
   }
 
