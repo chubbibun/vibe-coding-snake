@@ -1,0 +1,212 @@
+:root {
+  --bg-dark: #060907;
+  --bg-radial: #0d1610;
+  --canvas-bg: #080d09;
+  --neon-green: #39ff14;
+  --neon-green-dim: rgba(57, 255, 20, 0.55);
+  --neon-green-glow: rgba(57, 255, 20, 0.22);
+  --neon-green-soft: rgba(57, 255, 20, 0.08);
+  --danger-red: #ff3b5c;
+  --text-primary: #d8ffe0;
+  --text-muted: #7aa885;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, var(--bg-radial) 0%, var(--bg-dark) 75%);
+  color: var(--text-primary);
+  font-family: "Consolas", "Courier New", "Lucida Console", monospace;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.game-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: var(--neon-green);
+  text-shadow:
+    0 0 8px rgba(57, 255, 20, 0.55),
+    0 0 20px rgba(57, 255, 20, 0.2);
+}
+
+.scoreboard {
+  width: 400px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background-color: rgba(10, 18, 12, 0.9);
+  border: 1px solid var(--neon-green-dim);
+  border-radius: 6px;
+  box-shadow:
+    0 0 12px var(--neon-green-soft),
+    inset 0 0 10px rgba(57, 255, 20, 0.05);
+}
+
+.score-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.score-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.score-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--neon-green);
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.45);
+  min-width: 2ch;
+  text-align: right;
+}
+
+.canvas-container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  box-sizing: content-box;
+  background-color: var(--canvas-bg);
+  border: 2px solid var(--neon-green-dim);
+  border-radius: 6px;
+  box-shadow:
+    0 0 20px var(--neon-green-glow),
+    inset 0 0 16px var(--neon-green-soft);
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 400px;
+  height: 400px;
+  background-color: var(--canvas-bg);
+}
+
+.start-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--neon-green);
+  background-color: rgba(6, 12, 8, 0.85);
+  border: 1px solid rgba(57, 255, 20, 0.35);
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-color: rgba(5, 10, 7, 0.86);
+  backdrop-filter: blur(2px);
+  text-align: center;
+  padding: 24px;
+}
+
+.overlay-title {
+  font-size: 2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--danger-red);
+  text-shadow:
+    0 0 10px rgba(255, 59, 92, 0.6),
+    0 0 24px rgba(255, 59, 92, 0.25);
+}
+
+.overlay-score {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.overlay-score span {
+  color: var(--neon-green);
+  font-weight: 700;
+}
+
+.restart-btn {
+  margin-top: 4px;
+  padding: 10px 24px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon-green);
+  background-color: rgba(12, 24, 15, 0.95);
+  border: 1.5px solid var(--neon-green);
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.25);
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.restart-btn:hover,
+.restart-btn:focus-visible {
+  background-color: var(--neon-green);
+  color: #050a06;
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.6);
+  outline: none;
+}
+
+.restart-btn:active {
+  transform: scale(0.97);
+}
+
+.controls-hint {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

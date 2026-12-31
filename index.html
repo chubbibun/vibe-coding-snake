@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-wrapper">
+    <h1 class="game-title">RETRO SNAKE</h1>
+
+    <section class="scoreboard" aria-label="Game Score">
+      <div class="score-item">
+        <span class="score-label">SCORE</span>
+        <span id="score" class="score-value">0</span>
+      </div>
+      <div class="score-item">
+        <span class="score-label">BEST</span>
+        <span id="high-score" class="score-value">0</span>
+      </div>
+    </section>
+
+    <div class="canvas-container">
+      <canvas id="game-canvas" width="400" height="400" aria-label="Retro Snake game board"></canvas>
+
+      <div id="start-hint" class="start-hint" aria-live="polite">
+        PRESS AN ARROW KEY TO START
+      </div>
+
+      <div id="game-over-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+        <h2 id="game-over-title" class="overlay-title">Game Over</h2>
+        <p class="overlay-score">Final Score: <span id="final-score">0</span></p>
+        <button id="restart-btn" class="restart-btn" type="button">Restart Game</button>
+      </div>
+    </div>
+
+    <p class="controls-hint">Use Arrow Keys (&uarr; &darr; &larr; &rarr;) to steer</p>
+  </main>
+
+  <script src="snake.js"></script>
+</body>
+</html>
